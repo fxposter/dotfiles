@@ -1,0 +1,3 @@
+[settings.self_update]
+auto = true
+repository = "JDX/mise"

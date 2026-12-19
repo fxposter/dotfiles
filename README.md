@@ -4,5 +4,5 @@ brew install stow
 stow --no-folding -t ~ common macos
 
 # Linux
-stow --no-folding -t ~ common
+stow --no-folding -t ~ common linux
 ```

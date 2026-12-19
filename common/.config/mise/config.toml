@@ -3,5 +3,7 @@ idiomatic_version_file_enable_tools = ["node", "ruby"]
 activate_shims = false
 
 [tools]
-node = "24"
+node = "26.15.1"
 ruby = "3.4"
+
+"npm:@mcp-s/cli" = { version = "latest", node = "26.15.1" }
