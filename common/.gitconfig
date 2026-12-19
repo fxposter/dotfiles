@@ -9,18 +9,13 @@
 	default = tracking
 	autoSetupRemote = true
 [core]
-	excludesfile = ~/.gitignore
-	editor = /usr/local/bin/zed -w
 	quotepath = false
-	pager = delta
 [branch]
 	autosetuprebase = always
 [alias]
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%C(bold blue) <%an>%Creset' --abbrev-commit
 	l = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue) <%an>%Creset' --abbrev-commit --
 	lp = log -p --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue) <%an>%Creset' --abbrev-commit --
-[credential]
-	helper = osxkeychain
 [filter "lfs"]
 	required = true
 	clean = git-lfs clean -- %f
@@ -29,13 +24,7 @@
 [http]
 	lowSpeedLimit = 1000
 	lowSpeedTime = 300
-[interactive]
-	diffFilter = delta --color-only
-[delta]
-	navigate = true
-	dark = true
-	line-numbers = true
-	hunk-header-decoration-style = box ul dim
-	file-decoration-style = blue ul ol
 [merge]
 	conflictStyle = zdiff3
+[include]
+	path = ~/.gitconfig.macos

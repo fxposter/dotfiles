@@ -1,0 +1,30 @@
+# New Darcula for Ghostty
+# Converted from: https://github.com/e-simpson/new-darcula-z/blob/main/themes/newdarcula.json
+# Source: Zed theme by Evan Simpson, variant "New Darcula" (dark)
+
+background = #2b2b2d
+foreground = #a2a2a3
+
+cursor-color = #b9dded
+cursor-text = #2b2b2d
+
+selection-background = #373f44
+selection-foreground = #f0f0f0
+
+# ANSI palette (mapped from the theme's syntax + status colors)
+palette = 0=#000000
+palette = 1=#ff5555
+palette = 2=#63945c
+palette = 3=#f0be6e
+palette = 4=#2880ed
+palette = 5=#bd87c9
+palette = 6=#6aa68c
+palette = 7=#dedede
+palette = 8=#7a7a7a
+palette = 9=#ff6e6e
+palette = 10=#50ff9f
+palette = 11=#fcd247
+palette = 12=#99c2ff
+palette = 13=#bd93f9
+palette = 14=#8be9fd
+palette = 15=#ffffff

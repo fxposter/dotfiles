@@ -1,0 +1,77 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "show_edit_predictions": true,
+  "edit_predictions": {
+    "mode": "eager"
+  },
+  "terminal": {
+    "font_family": "Hack"
+  },
+  "cli_default_open_behavior": "new_window",
+  "git_panel": {
+    "tree_view": true,
+  },
+  "diff_view_style": "unified",
+  "agent_servers": {
+    "cursor": {
+      "type": "registry",
+    },
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "default_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-5.5",
+      "enable_thinking": true,
+      "effort": "high",
+    },
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "New Darcula",
+  },
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "format_on_save": "on",
+  "tab_size": 2,
+  "base_keymap": "SublimeText",
+  "ui_font_size": 16,
+  "buffer_font_size": 12,
+  "buffer_font_family": "Hack",
+  "show_whitespaces": "all",
+  "experimental.theme_overrides": {
+    "editor.invisible": "#ffffff40",
+  },
+  "scroll_beyond_last_line": "vertical_scroll_margin",
+  "languages": {
+    "JSON": { "format_on_save": "off" },
+    "Dockerfile": { "format_on_save": "off" },
+    "Ruby": { "format_on_save": "off" },
+    "HTML": { "format_on_save": "off" },
+  },
+  "prettier": {
+    "printWidth": 160,
+  },
+  "theme_overrides": {
+    "New Darcula": {
+      "terminal.background": "#2b2b2d",
+      "terminal.foreground": "#FFFFFF8F",
+    },
+  },
+}

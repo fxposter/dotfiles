@@ -1,5 +1,12 @@
 export GOPATH="$HOME/go"
-export EDITOR="/usr/local/bin/zed -w"
+
+if [[ $OSTYPE == darwin* ]]; then
+  export EDITOR="/usr/local/bin/zed -w"
+  alias ls='ls -GF'
+else
+  export EDITOR=vim
+  alias ls='ls -F --color=auto'
+fi
 
 typeset -U path
 path+=($HOME/.local/bin $GOPATH/bin /usr/local/bin $HOME/.cargo/bin)
@@ -19,14 +26,23 @@ if command -v /opt/homebrew/bin/brew &>/dev/null; then
   if [ -f "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh" ]; then
     source "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh"
   fi
-
-  source "$HOMEBREW_PREFIX/etc/bash_completion.d/git-prompt.sh"
-  export GIT_PS1_SHOWDIRTYSTATE="true"
-  export GIT_PS1_SHOWSTASHSTATE="true"
-  export GIT_PS1_SHOWUNTRACKEDFILES="true"
-  setopt PROMPT_SUBST
-  PROMPT='%~ %(?.%B%F{green}%?%f%b.%B%F{red}%?%f%b)$(__git_ps1 " (%%F{green}%s%%f)") $ '
 fi
+
+for f in "$HOMEBREW_PREFIX/etc/bash_completion.d/git-prompt.sh" \
+         /usr/lib/git-core/git-sh-prompt \
+         /usr/share/git-core/contrib/completion/git-prompt.sh; do
+  [[ -f $f ]] && source "$f" && break
+done
+
+export GIT_PS1_SHOWDIRTYSTATE="true"
+export GIT_PS1_SHOWSTASHSTATE="true"
+export GIT_PS1_SHOWUNTRACKEDFILES="true"
+setopt PROMPT_SUBST
+PROMPT='%~ %(?.%B%F{green}%?%f%b.%B%F{red}%?%f%b)'
+if typeset -f __git_ps1 >/dev/null; then
+  PROMPT+='$(__git_ps1 " (%%F{green}%s%%f)")'
+fi
+PROMPT+=' $ '
 
 if command -v mise &>/dev/null; then
   if [[ -o interactive && -t 0 ]]; then
@@ -44,8 +60,6 @@ autoload -Uz compinit
 compinit
 _comp_options+=(globdots)
 zstyle ':completion:*' menu no-select
-
-alias ls='ls -GF'
 
 alias tlog='tail -f log/development.log'
 alias migrate='bundle exec rake db:migrate && bundle exec rake db:migrate RAILS_ENV=test'

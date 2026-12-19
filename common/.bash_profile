@@ -16,15 +16,14 @@ source "$HOME/.bash/aliases"
 source "$HOME/.bash/prompt"
 source "$HOME/.bash/colors"
 source "$HOME/.bash/diff"
-source "$HOME/.bash/docker"
 [[ -f "$HOME/.bashrc_local" ]] && source "$HOME/.bashrc_local"
 
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 
-eval "$(fzf --bash)"
+command -v fzf &>/dev/null && eval "$(fzf --bash)"
 
-. "$HOME/.local/bin/env"
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
-eval "$(mise activate bash)"
+command -v mise &>/dev/null && eval "$(mise activate bash)"

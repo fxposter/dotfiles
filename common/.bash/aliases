@@ -1,5 +1,9 @@
 # ls
-alias ls="ls -GF"
+if [[ $OSTYPE == darwin* ]]; then
+  alias ls="ls -GF"
+else
+  alias ls="ls -F --color=auto"
+fi
 alias la="ls -a"
 alias ll="ls -lhF"
 alias lla="ll -a"
