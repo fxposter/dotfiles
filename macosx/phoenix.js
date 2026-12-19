@@ -20,7 +20,7 @@ function moveToScreen(window, screen) {
 
   var frame = window.frame();
   var oldScreenRect = window.screen().frame();
-  var newScreenRect = screen.flippedVisibleFrame();
+  var newScreenRect = screen.flippedFrame();
 
   var xRatio = newScreenRect.width / oldScreenRect.width;
   var yRatio = newScreenRect.height / oldScreenRect.height;
@@ -196,6 +196,56 @@ var uh = new Key('up', ['cmd', 'ctrl', 'alt'], function () {
 var bh = new Key('down', ['cmd', 'ctrl', 'alt'], function () {
   toBottomHalfOfScreen(Window.focused());
 });
+
+var ls = new Key('left', ['ctrl', 'alt'], function () {
+  var win = Window.focused();
+  moveToScreen(win, selectScreen(function(index) { return index - 1 }));
+});
+
+var rs = new Key('right', ['ctrl', 'alt'], function () {
+  var win = Window.focused();
+  moveToScreen(win, selectScreen(function(index) { return index + 1 }));
+});
+
+function selectScreen(indexCallback) {
+  const currentScreen = Screen.main();
+  const screens = Screen.all().sort(function(screen1, screen2) {
+    return screen1.frame().x - screen2.frame().x;
+  });
+  let currentIndex = -1;
+  for (const index in screens) {
+    if (screens[index].frame().x == currentScreen.frame().x) {
+      currentIndex = parseInt(index, 10);
+      break;
+    }
+  }
+  if (currentIndex > -1) {
+    const nextIndex = indexCallback(currentIndex);
+    if (nextIndex >= 0 && nextIndex < screens.length) {
+      return screens[nextIndex];
+    }
+  }
+  return null;
+}
+
+function nextScreen() {
+  const currentScreen = Screen.main();
+  const screens = Screen.all().sort(function(screen1, screen2) {
+    return screen1.frame().x - screen2.frame().x;
+  });
+  let currentIndex = -1;
+  for (const index in screens) {
+    if (screens[index].frame().x == currentScreen.frame().x) {
+      currentIndex = parseInt(index, 10);
+      break;
+    }
+  }
+  if (currentIndex > -1 && currentIndex < screens.length - 1) {
+    return screens[currentIndex + 1];
+  }
+  return null;
+}
+
 
 function screenByIndex(index) {
   return Screen.all().sort(function(screen1, screen2) {

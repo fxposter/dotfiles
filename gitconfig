@@ -10,7 +10,9 @@
 	autoSetupRemote = true
 [core]
 	excludesfile = ~/.gitignore
-	editor = '/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl' -w
+	editor = /usr/local/bin/zed -w
+	quotepath = false
+	pager = delta
 [branch]
 	autosetuprebase = always
 [alias]
@@ -24,3 +26,16 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+[http]
+	lowSpeedLimit = 1000
+	lowSpeedTime = 300
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	dark = true
+	line-numbers = true
+	hunk-header-decoration-style = box ul dim
+	file-decoration-style = blue ul ol
+[merge]
+	conflictStyle = zdiff3

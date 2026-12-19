@@ -24,5 +24,3 @@ function serve {
 }
 
 JRUBY_OPTS="--dev"
-
-eval "$(rbenv init -)"

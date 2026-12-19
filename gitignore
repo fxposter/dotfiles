@@ -7,3 +7,6 @@
 .iml
 *.iml
 .vscode
+.claude
+
+**/.claude/settings.local.json
