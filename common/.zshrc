@@ -39,6 +39,9 @@ export GIT_PS1_SHOWSTASHSTATE="true"
 export GIT_PS1_SHOWUNTRACKEDFILES="true"
 setopt PROMPT_SUBST
 PROMPT='%~ %(?.%B%F{green}%?%f%b.%B%F{red}%?%f%b)'
+if [[ -n $SSH_CONNECTION ]]; then
+  PROMPT="%F{yellow}%m%f:$PROMPT"
+fi
 if typeset -f __git_ps1 >/dev/null; then
   PROMPT+='$(__git_ps1 " (%%F{green}%s%%f)")'
 fi
