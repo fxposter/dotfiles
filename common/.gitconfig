@@ -1,7 +1,7 @@
 [color]
 	ui = auto
 [user]
-	name = Pavel Forkert
+	name = Pavlo
 	email = fxposter@gmail.com
 [github]
 	user = fxposter
@@ -27,4 +27,5 @@
 [merge]
 	conflictStyle = zdiff3
 [include]
-	path = ~/.gitconfig.macos
+	path = ~/.gitconfig.os
+	path = ~/.gitconfig.local
