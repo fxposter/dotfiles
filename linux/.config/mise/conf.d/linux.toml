@@ -1,3 +1,6 @@
+[settings]
+ruby.github_attestations = false
+
 [settings.self_update]
 auto = true
 repository = "JDX/mise"
