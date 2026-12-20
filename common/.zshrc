@@ -23,14 +23,15 @@ bindkey "^[[F" end-of-line
 
 if command -v /opt/homebrew/bin/brew &>/dev/null; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
-  if [ -f "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh" ]; then
-    source "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh"
-  fi
 fi
 
+for f in "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh" \
+         /usr/share/autojump/autojump.sh; do
+  [[ -f $f ]] && source "$f" && break
+done
+
 for f in "$HOMEBREW_PREFIX/etc/bash_completion.d/git-prompt.sh" \
-         /usr/lib/git-core/git-sh-prompt \
-         /usr/share/git-core/contrib/completion/git-prompt.sh; do
+         /usr/lib/git-core/git-sh-prompt; do
   [[ -f $f ]] && source "$f" && break
 done
 
