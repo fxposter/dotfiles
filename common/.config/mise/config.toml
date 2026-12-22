@@ -6,4 +6,4 @@ activate_shims = false
 node = "26.15.1"
 ruby = "3.4"
 
-"npm:@mcp-s/cli" = { version = "latest", node = "26.15.1" }
+"npm:@willowai/cli" = { version = "latest", node = "26.15.1" }
