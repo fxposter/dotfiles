@@ -14,6 +14,9 @@ path+=($HOME/.local/bin $GOPATH/bin /usr/local/bin $HOME/.cargo/bin)
 export HISTSIZE=5000
 setopt HIST_IGNORE_DUPS
 
+# Claude writes bash-flavored commands
+[[ -n $CLAUDECODE ]] && setopt NO_NOMATCH SH_WORD_SPLIT
+
 # autoload -U select-word-style
 # select-word-style bash
 export WORDCHARS=''
